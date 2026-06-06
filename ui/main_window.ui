@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1320</width>
+    <height>840</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>PCB 缺陷检测与质量评估系统</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <layout class="QVBoxLayout" name="leftLayout">
+      <item>
+       <widget class="QLabel" name="videoLabel">
+        <property name="minimumSize">
+         <size>
+          <width>820</width>
+          <height>520</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background:#101820;color:#dbeafe;border-radius:12px;font-size:22px;</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+        <property name="text">
+         <string>等待加载 PCB 图片、批量目录、视频或摄像头</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="buttonLayout">
+        <item><widget class="QPushButton" name="loadModelButton"><property name="text"><string>加载模型</string></property></widget></item>
+        <item><widget class="QPushButton" name="imageButton"><property name="text"><string>单图质检</string></property></widget></item>
+        <item><widget class="QPushButton" name="batchButton"><property name="text"><string>批量质检</string></property></widget></item>
+        <item><widget class="QPushButton" name="videoButton"><property name="text"><string>视频检测</string></property></widget></item>
+        <item><widget class="QPushButton" name="cameraButton"><property name="text"><string>工业相机/摄像头</string></property></widget></item>
+        <item><widget class="QPushButton" name="stopButton"><property name="text"><string>停止</string></property></widget></item>
+        <item><widget class="QPushButton" name="exportButton"><property name="text"><string>导出报告</string></property></widget></item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QTableWidget" name="resultTable">
+        <column><property name="text"><string>缺陷类型</string></property></column>
+        <column><property name="text"><string>置信度</string></property></column>
+        <column><property name="text"><string>数量</string></property></column>
+        <column><property name="text"><string>严重等级</string></property></column>
+        <column><property name="text"><string>质检结论</string></property></column>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="rightLayout">
+      <item><widget class="QLabel" name="titleLabel"><property name="text"><string>PCB 工业质检面板</string></property></widget></item>
+      <item><widget class="QLabel" name="statusLabel"><property name="text"><string>模型状态：演示模式</string></property></widget></item>
+      <item><widget class="QLabel" name="alertLabel"><property name="text"><string>告警：暂无</string></property></widget></item>
+      <item><widget class="QLabel" name="scoreLabel"><property name="text"><string>质检评分：100 / 合格</string></property></widget></item>
+      <item><widget class="QLabel" name="rateLabel"><property name="text"><string>历史合格率：0.0%</string></property></widget></item>
+      <item><widget class="QTextEdit" name="catalogText"><property name="readOnly"><bool>true</bool></property><property name="text"><string>缺陷知识卡和维修建议将在这里显示。</string></property></widget></item>
+      <item>
+       <layout class="QHBoxLayout" name="searchLayout">
+        <item><widget class="QLineEdit" name="searchEdit"><property name="placeholderText"><string>按缺陷、来源或结论筛选历史</string></property></widget></item>
+        <item><widget class="QPushButton" name="refreshButton"><property name="text"><string>刷新</string></property></widget></item>
+       </layout>
+      </item>
+      <item><widget class="QTableWidget" name="historyTable"/></item>
+      <item><widget class="QTableWidget" name="statsTable"/></item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

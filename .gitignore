@@ -35,3 +35,8 @@ runs/*
 *.engine
 *.weights
 *.bin
+
+# Generated presentation backups/assets
+docs/*.backup-*.pptx
+docs/ppt_assets_final/
+scripts/generate_pcb_ppt.js

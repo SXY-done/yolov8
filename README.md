@@ -116,11 +116,18 @@ D:\datasets\pcb
 
 `main.py` 不是训练入口，它只负责加载模型并做检测展示。训练用 YOLOv8 命令单独执行。
 
-推荐使用项目内置训练脚本，避免 `yolo.exe` 命令入口异常：
+DeepPCB 原始标签是像素坐标，需要先转换为 YOLOv8 归一化格式：
 
 ```powershell
 cd D:\生产实习环境\项目
-D:\Anaconda\envs\myenv\python.exe train_pcb.py --data D:\datasets\pcb\DeepPCB\data.yaml --epochs 80 --imgsz 640 --batch 8
+D:\Anaconda\envs\myenv\python.exe convert_deeppcb_to_yolo.py --source D:\datasets\pcb\DeepPCB --target D:\datasets\pcb\DeepPCB_YOLO
+```
+
+转换后再使用项目内置训练脚本，避免 `yolo.exe` 命令入口异常：
+
+```powershell
+cd D:\生产实习环境\项目
+D:\Anaconda\envs\myenv\python.exe train_pcb.py --data D:\datasets\pcb\DeepPCB_YOLO\data.yaml --epochs 80 --imgsz 640 --batch 8
 ```
 
 如果显存不足，把 `batch=8` 改成 `batch=4` 或 `batch=2`。
@@ -134,7 +141,7 @@ D:\生产实习环境\项目\models\best.pt
 训练脚本默认把训练输出保存到固定目录，并复用同一个目录，避免重复训练后路径变成 `pcb_defect_yolov8n2`、`pcb_defect_yolov8n3`：
 
 ```text
-D:\生产实习环境\项目\runs\train\pcb_defect_yolov8n
+D:\datasets\pcb\runs\train\pcb_defect_yolov8n
 ```
 
 如果你想保留每次训练的独立目录，可以加：
@@ -146,7 +153,7 @@ D:\生产实习环境\项目\runs\train\pcb_defect_yolov8n
 通常最佳权重路径是：
 
 ```text
-D:\生产实习环境\项目\runs\train\pcb_defect_yolov8n\weights\best.pt
+D:\datasets\pcb\runs\train\pcb_defect_yolov8n\weights\best.pt
 ```
 
 然后重新运行：

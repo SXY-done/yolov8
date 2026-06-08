@@ -7,16 +7,17 @@ from core.runtime_env import configure_ultralytics_env
 
 
 BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_PROJECT = Path(r"D:\datasets\pcb\runs\train")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Train YOLOv8 for PCB defect detection.")
-    parser.add_argument("--data", default=r"D:\datasets\pcb\DeepPCB\data.yaml", help="Path to YOLO data.yaml.")
+    parser.add_argument("--data", default=r"D:\datasets\pcb\DeepPCB_YOLO\data.yaml", help="Path to YOLO data.yaml.")
     parser.add_argument("--model", default="yolov8n.pt", help="Base YOLOv8 model, such as yolov8n.pt or yolov8s.pt.")
     parser.add_argument("--epochs", type=int, default=80, help="Training epochs.")
     parser.add_argument("--imgsz", type=int, default=640, help="Image size.")
     parser.add_argument("--batch", type=int, default=8, help="Batch size. Lower it if GPU memory is not enough.")
-    parser.add_argument("--project", default=str(BASE_DIR / "runs" / "train"), help="Output directory on D drive.")
+    parser.add_argument("--project", default=str(DEFAULT_PROJECT), help="Output directory on D drive.")
     parser.add_argument("--name", default="pcb_defect_yolov8n", help="Training run name.")
     parser.add_argument(
         "--increment-name",
